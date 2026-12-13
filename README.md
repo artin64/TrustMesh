@@ -80,16 +80,17 @@ For a manual signed handover, see [the Proof of Exchange protocol profile](docs/
 
 ## Remaining verification gates
 
-The retained release status marks the BCBCTI TAXII submission as implemented but not live-verified; a dedicated PostgreSQL cross-tenant isolation matrix, current built-container vulnerability scan, production deployment validation, and independent security/accessibility assessments are not verified. TRUSTMESH is not presented here as production-certified or independently audited. See [security boundaries](docs/SECURITY.md), [threat model](docs/THREAT-MODEL.md), [verification matrix](docs/VERIFICATION-MATRIX.md), and [verification status](docs/VERIFICATION-STATUS.md).
+The retained release status marks BCBCTI TAXII submission as implemented but not live-verified. A PostgreSQL-specific cross-tenant matrix, current built-container CVE scan, production deployment and recovery review, MFA/SSO, malware scanning and file-format sandboxing, application-level encryption at rest, encrypted-backup configuration and restore rehearsal, and independent security/accessibility assessments remain open or unverified. These limits do not change the scope of the successful local signed-exchange result. TRUSTMESH is not presented as production-certified or independently audited. See [security boundaries](docs/SECURITY.md), [threat model](docs/THREAT-MODEL.md), [verification matrix](docs/VERIFICATION-MATRIX.md), and [verification status](docs/VERIFICATION-STATUS.md).
 
 ## Competition documents
 
 - [Competition report (Markdown)](docs/COMPETITION-REPORT.md)
-- [Editable report (DOCX)](docs/submission/TRUSTMESH_BlockJump_Challenge3_Report.docx)
-- [Print-ready report (PDF)](docs/submission/TRUSTMESH_BlockJump_Challenge3_Report.pdf)
+- [Editable report (DOCX)](docs/submission/TRUSTMESH_BlockJump_Challenge3_Report.docx) — official-template Word master.
+- [Print-ready report (PDF)](docs/submission/TRUSTMESH_BlockJump_Challenge3_Report.pdf) — three-page A4 export from the same Word master.
 - [Submission document index](docs/submission/README.md)
+- [Applicant-supplied two-minute demo video](https://drive.google.com/file/d/1Gz9QvNKG256KJyGyFjMV2Q0kwJrsCiXn/view?usp=sharing) — public accessibility not checked.
 
-The source ZIP for this documentation update does not include a competition demo MP4.
+The source ZIP contains no competition demo MP4; the applicant-supplied video URL is linked above, but public access has not been checked.
 
 ## Project
 
