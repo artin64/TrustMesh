@@ -1,93 +1,108 @@
 # TRUSTMESH — Proof of Exchange
 
-TRUSTMESH is a cybersecurity evidence system for organizations to **prepare a sealed Evidence Capsule, commit to its transfer, and independently verify what the receiving organization reports**. The primary workflow binds the sender's Ed25519 signature to a specific receiver and Capsule version, then binds the receiver's signed decision to the exact file measurements and Registry anchors.
+**BlockJump Open Innovation Challenges 2026 · Challenge 3: Cybersecurity**  
+**Team ShadowForge · Applicant: Artin Krasniqi · Contact: [artin.krasniqi@umib.net](mailto:artin.krasniqi@umib.net)**
 
-The existing evidence, incident, Capsule, Merkle, Compellio, acknowledgment and audit modules remain the foundation. TRUSTMESH does not claim that hashes make evidence true or prove a human's legal identity; the independent verifier checks byte integrity, signatures, proofs and the limits of Registry observations.
+> **TRUSTMESH aims to become Proof of Exchange — a platform that provides verifiable proof of evidence exchanges between organizations.**
 
-* Documents are hashed (SHA-256) on the **original bytes**; only the hash and minimal opaque metadata go to the registry (**Compellio Registry API**) — never the document.
-* Every action joins a **hash-chained, append-only history**; incident chain heads are stored as versioned TARs and checked against their contract checksums.
-* **Evidence Capsules** seal one incident's evidence versions into immutable, Merkle-committed snapshots, with inclusion proofs and Registry/blockchain/history checks.
-* A sender can create a nonce-bound RFC 8785 handover commitment, sign it locally with an organization-bound Ed25519 key, and anchor/read it back through the Registry.
-* The receiving organization downloads and locally re-hashes the exact shared Capsule files, then signs an ACCEPTED or REJECTED receipt bound to the same handover. A separate receipt TAR must pass Registry and chain read-back before the final state is recorded.
-* The existing incident acknowledgment remains a receipt-only incident workflow and is not treated as the cryptographic Capsule handover receipt.
-* Verification returns exactly one of five outcomes. A registry outage is **never** reported as tampering. *Integrity confirmed* requires an exact-version Registry read-back, matching JCS payload checksum, matching on-chain TAR checksum, and an intact local incident chain.
+Cyber incidents often require evidence to move between a response provider, its client, another security team, an insurer, or an auditor. Later, the organizations may disagree about what was declared, which evidence version was sent, whether the received files changed, or whether the receiver accepted the handover. TRUSTMESH records the exchange so its key claims can be checked independently.
 
-> ## Read this first: verified scope and remaining work
-> On 2026-12-12, the full backend suite passed **254 tests and 10 subtests** (two SQLite expression-index reflection warnings). A live two-organization run against the local Compose PostgreSQL, pinned Compellio DCAP.Web v0.0.9, and local Anvil created a nonempty 175-byte synthetic PDF, sealed and verified its Capsule, completed sender and receiver signatures, anchored three separate TARs, and passed `scripts/verify_handover_bundle.py --live` with **VERIFIED**. Artifacts, evidence bytes, exact TAR IDs/checksums, and three negative auditor cases are retained in [docs/reports/live-proof-of-exchange](docs/reports/live-proof-of-exchange/). The local Alembic revision is `0008 (head)`.
->
-> | | |
-> |---|---|
-> | **Verified locally in Compose** | Sender → immutable Capsule → signed commitment → receiver file verification → signed ACCEPTED receipt → distinct receipt TAR → independent `--live` auditor. Exact Registry versions, Registry checksums, Anvil checksums, and original evidence bytes match in the retained run. This is local challenge-stack evidence, not a hosted or production deployment. |
-> | **Frontend evidence** | Current Docker-served Overview passed desktop/mobile Playwright review with explicitly synthetic UI API fixtures. This validates layout and navigation, not the real workspace data shown in the screenshots. |
-> | **Still pending** | BCBCTI TAXII submission, PostgreSQL-specific cross-tenant isolation tests, built-container CVE scan, production deployment validation, applicant/member/contact/repository details, and the actual demo recording. |
-> | **Not certified** | No independent security audit or penetration test. MFA/SSO, malware scanning, and application-level encryption at rest are not implemented. See [docs/SECURITY.md](docs/SECURITY.md) before institutional use. |
+## What the exchange proves
 
-## BlockJump Challenge 3 submission files
+TRUSTMESH is designed to bind together the sender’s declaration, an exact Evidence Capsule version, the receiver’s own file checks, and a signed ACCEPTED or REJECTED receipt. The sender commitment and receiver receipt are recorded as separate Compellio Registry TARs. An independent auditor can verify the exported exchange bundle without trusting the TRUSTMESH database.
 
-The editable competition report and its PDF counterpart are in [docs/submission](docs/submission/README.md). Current desktop and mobile visual-review screenshots use synthetic UI fixtures and are included only as design evidence. The PDF was inspected page by page; native Word pagination remains unverified. Applicant names/contact, a reviewer repository URL, BCBCTI submission, production validation and the actual two-minute video remain outstanding.
+**Workflow:** Evidence → Capsule → sender commitment → Compellio Registry → receiver verification → signed receipt → independent audit.
 
-## Quick start (Docker)
+1. The sender selects versioned evidence and creates an Evidence Capsule.
+2. TRUSTMESH records original-byte SHA-256 measurements, a canonical manifest, Merkle root and inclusion proofs.
+3. The sender creates a receiver-specific, nonce-bound commitment and signs it with an organization-bound Ed25519 key.
+4. Compellio records the Capsule and sender commitment. TRUSTMESH reads back the exact TAR versions and checks the recorded checksums.
+5. The receiver retrieves the files, independently recomputes their hashes, and signs an explicit ACCEPTED or REJECTED receipt.
+6. A separate receipt TAR is registered and checked. An exported bundle can then be independently audited.
+
+Original evidence files remain in the application’s private storage; the Registry receives cryptographic commitments and limited opaque metadata, not the documents themselves. A hash can show whether bytes match a commitment. It cannot establish that the evidence is factually true, identify a real-world key holder, or prove legal admissibility.
+
+## Verified local result
+
+On **12 December 2026**, the retained live run completed in the local Docker Compose environment using PostgreSQL, Compellio DCAP.Web v0.0.9, and local Anvil. Two temporary organizations exchanged a non-empty **175-byte synthetic PDF**. The receiver independently recomputed the evidence hash and signed ACCEPTED. The final handover state was `accepted`; Capsule verification passed; and the independent auditor returned **VERIFIED** after exact-version Registry reads and checksum comparisons.
+
+Three distinct version-1 TARs were read back: the Capsule, sender commitment, and receiver receipt. For each record, the retained run reports a matching canonical payload hash, Registry checksum, and local Anvil contract checksum. The independent verifier also detected:
+
+- Modified evidence bytes: **FAILED**.
+- Missing expected evidence: **INCOMPLETE**.
+- An unexpected evidence file: **FAILED**.
+
+This is an executed local integration against real local Compellio services, not a mock response. It does not establish hosted Registry availability or production readiness. See [the run summary](docs/reports/live-proof-of-exchange/run-summary.json), [auditor result](docs/reports/live-proof-of-exchange/auditor-live-result.json), [adversarial results](docs/reports/live-proof-of-exchange/adversarial-live-report.json), and [verification status](docs/VERIFICATION-STATUS.md).
+
+## Technical foundation
+
+The existing application remains a React/TypeScript frontend and modular FastAPI service. The current implementation includes:
+
+- Versioned evidence records, SHA-256 file measurements, immutable Evidence Capsules, canonical manifests, Merkle roots and inclusion proofs.
+- RFC 8785 canonicalized, receiver-specific handover commitments and organization-bound Ed25519 signatures.
+- Receiver-side file retrieval and verification, signed ACCEPTED/REJECTED receipts, and separate Registry records.
+- Compellio TAR registration, exact-version read-back, checksum comparisons, and explicit separation of offline checks from live Registry checks.
+- An exportable independent auditor bundle and a hash-chained audit history.
+- Organization-scoped authorization, Argon2id password hashing, server-side sessions, CSRF and Origin checks, and append-only audit events.
+
+**Recorded checks:** the backend suite passed 254 tests plus 10 subtests; the migration reached `0008 (head)` on the existing local PostgreSQL database; frontend typecheck, API-client checks, and production build passed; dependency audits reported zero known findings for the checked npm and Python lockfiles. These are scoped local results, not a security certification.
+
+## Plan to adoption
+
+The initial users are incident-response analysts, SOC teams, forensic personnel, cybersecurity service-delivery teams, client-side security teams, and authorized auditors. Likely buyers are a cybersecurity-services director, Head of SOC, CISO, CTO, or enterprise security-operations owner.
+
+The first prospective account is **[InfoSoft Systems Kosovo](https://infosoftsystems-ks.com/)**. Its public portfolio includes security operations and incident-response-related services, providing a relevant discovery hypothesis. Its published sales channel is [sales@infosoftsystems-ks.com](mailto:sales@infosoftsystems-ks.com). A second prospective account is **[TESSA Sec Prishtina](https://tessa-sec.com/)**, which publicly describes managed SOC, monitoring and incident response; its published local contact is [info.sec.ks@tessa.group](mailto:info.sec.ks@tessa.group). Tessa Group’s public leadership page identifies Bujar Ibrahimi as General Manager for Tessa Sec Prishtina. These are prospective discovery targets only: no customer, partner, pilot, endorsement, or agreement is claimed, and no outreach is represented as having been sent.
+
+A further validation route is the [Kosovo Banking Association Cyber Security Committee](https://bankassoc-kos.com/professional-committees/cyber-security-committee/), as a discovery network for understanding evidence receipt and audit requirements in regulated environments. Its published committee members and their organizations are not represented as TrustMesh customers or supporters.
+
+A proposed **six-week pilot** would start with workflow discovery and governance, configure a controlled provider-to-client scenario, validate sender and receiver steps, then exercise independent audit and adversarial cases. Use synthetic evidence unless every participating organization formally authorizes real evidence processing. Measure evidence-preparation and review time against a baseline, inventory accuracy, receipt completion, exact-version Registry read-back, modified-file detection, and audit reproducibility. These are proposed measurements, not achieved results. An organization subscription or enterprise license with usage tiers is a commercial hypothesis; pricing and willingness to pay remain unvalidated.
+
+## Reproduce the local application
+
+From the repository root, create local secrets and start the app with the optional Compellio/Anvil challenge services:
 
 ```sh
-python3 scripts/generate_secrets.py          # writes .env with random secrets (never commit it)
-docker compose --profile compellio-local up -d --build  # includes local Registry and Anvil
-# open http://localhost:8080 , register, create an organization
-python3 -m pip install requests && python3 scripts/demo_seed.py     # optional: the two-organization scenario
+python scripts/generate_secrets.py
+docker compose --profile compellio-local up -d --build
 ```
 
-Registry: leave `COMPELLIO_BASE_URL` empty to run without one (registrations stay queued and the UI says so), or fill the `COMPELLIO_*` values from the
-Compellio Getting Started guide. The local optional profile pins DCAP.Web v0.0.9 by digest. `registry-smoke-test --confirm` creates one synthetic TAR. `registry-update-smoke-test --confirm` creates a new synthetic TAR and appends v2 (two writes); do not run it against an existing record. The guarded `--tar-id` mode is only for its exact supported synthetic v1 record. Do not use either command to repeat the successful Proof-of-Exchange artifacts in the report folder.
+Open `http://localhost:8080`, register, and create an organization. The local Compose profile runs the Registry API, BCBCTI and Anvil services for local evaluation. Keep the generated `.env` private. The local profile’s HTTP settings are for loopback challenge use only and must not be copied into a production configuration.
 
-## Local Compellio and BCBCTI challenge stack
-
-Set these values in `.env` to connect the TrustMesh containers to the optional official local Registry and Anvil services:
-
-```dotenv
-COMPELLIO_BASE_URL=http://registry-api:8080
-COMPELLIO_READ_PATH_TEMPLATE=/api/v1/TAR/version/{tar_id}:{version}
-COMPELLIO_BLOCKCHAIN_RPC_URL=http://ethereum:8545
-COMPELLIO_ALLOW_INSECURE_HTTP=true
-```
-
-Start the app and local challenge stack with `docker compose --profile compellio-local up --build`. The host app stays on port `8080`; the local Registry, BCBCTI and chain use `6060`, `8081` and `8545`. Their published ports bind only to loopback because the local BCBCTI API has no authentication. Anvil preserves historical states; the TrustMesh API version 1 maps to contract checksum slot 0. See [docs/COMPELLIO-INTEGRATION.md](docs/COMPELLIO-INTEGRATION.md) before sending a real STIX object.
-
-The synthetic BCBCTI workflow can be validated without sending anything, then submitted with an explicit flag:
+To re-run the retained bundle against the **same local Registry and Anvil state**:
 
 ```sh
-python scripts/bcbcti_smoke.py docs/examples/stix-indicator.json
-python scripts/bcbcti_smoke.py docs/examples/stix-indicator.json --confirm
+python scripts/verify_handover_bundle.py docs/reports/live-proof-of-exchange/handover-bundle.json --files-dir docs/reports/live-proof-of-exchange/evidence --live
 ```
 
-For signed handovers, open **Proof of Exchange** in the application. Create a local encrypted Ed25519 private key with `python scripts/handover_keys.py generate`, then submit only its public key to request a registration challenge. Download the challenge JSON and sign it on the key holder's device with `python scripts/handover_keys.py sign --private-file <key.pem> --payload-file trustmesh-key-registration-challenge.json`; the CLI prompts for the private-key passphrase. Paste the signature back into the application to activate the key. The challenge is bound to the organization, initiating administrator, operation and public-key fingerprint, expires after five minutes, and is consumed even after a failed proof. The sender and receiver then sign each exact handover payload locally with the same command. The receiver flow downloads, hashes and saves each file as `<evidenceVersionId>--<filename>`.
+Without `--live`, the verifier checks the portable bundle and local files but does not claim Registry or blockchain verification. The full live smoke script creates new organizations, evidence, and Registry writes; review its safeguards before running it again. Do not reset or delete the existing Compose volumes if you need the retained local chain state.
 
-Export the handover auditor bundle from the same page. To independently verify local files, signatures and Merkle proofs run `python scripts/verify_handover_bundle.py <bundle.json> --files-dir <directory>`. The directory must contain only the expected evidence files. Missing files are incomplete, while unlisted files or changed bytes are reported as discrepancies; an accepted handover cannot pass with them. Add `--live` with a Registry-configured `.env` to re-read actual TARs and on-chain checksums. Offline-only output deliberately does not claim Registry or blockchain verification. The existing signed v1 payloads and wire formats are documented in the [Proof-of-Exchange protocol profile](docs/protocol/TRUSTMESH-PROOF-OF-EXCHANGE-v1.md). See [docs/API.md](docs/API.md), [docs/TESTING.md](docs/TESTING.md), [docs/SECURITY.md](docs/SECURITY.md), and the [open-source technology assessment](docs/OPEN-SOURCE-TECHNOLOGY-ASSESSMENT.md).
+For a manual signed handover, see [the Proof of Exchange protocol profile](docs/protocol/TRUSTMESH-PROOF-OF-EXCHANGE-v1.md), [Compellio integration guide](docs/COMPELLIO-INTEGRATION.md), and [demo guide](docs/DEMO-GUIDE.md).
 
-## Repository layout
+## Remaining verification gates
 
-```
-backend/        FastAPI modular monolith (app/modules/*), SQLAlchemy models, Alembic, registry worker, CLI, tests
-  app/core/               framework-free security core (hash chain, SHA-256, file types, RBAC, state machine, verification logic, middleware)
-  app/integrations/compellio/   registry client, config, retry policy, payloads
-frontend/       React + TypeScript + Vite + Tailwind + TanStack Query + React Router + Zod (15 pages)
-infrastructure/ production nginx (TLS), backup/restore
-scripts/        verification checks, demo_seed.py, bcbcti_smoke.py, handover_keys.py, verify_handover_bundle.py, compose_sbom.py, package_release.py, secret/doc tools
-frontend/e2e/    Playwright specs (login, full two-organization flow, responsive)
-docs/           architecture, database, API, security, threat model, install, deploy, testing, demo, Compellio integration, status, report
-docker-compose.yml (development) · docker-compose.prod.yml (production profile) · .env.example
-```
+The retained release status marks the BCBCTI TAXII submission as implemented but not live-verified; a dedicated PostgreSQL cross-tenant isolation matrix, current built-container vulnerability scan, production deployment validation, and independent security/accessibility assessments are not verified. TRUSTMESH is not presented here as production-certified or independently audited. See [security boundaries](docs/SECURITY.md), [threat model](docs/THREAT-MODEL.md), [verification matrix](docs/VERIFICATION-MATRIX.md), and [verification status](docs/VERIFICATION-STATUS.md).
 
-## Documentation
+## Competition documents
 
-[ARCHITECTURE](docs/ARCHITECTURE.md) · [DATABASE](docs/DATABASE.md) · [API](docs/API.md) · [SECURITY](docs/SECURITY.md) · [THREAT-MODEL](docs/THREAT-MODEL.md) ·
-[INSTALLATION](docs/INSTALLATION.md) · [DEPLOYMENT](docs/DEPLOYMENT.md) · [TESTING](docs/TESTING.md) · [DEMO-GUIDE](docs/DEMO-GUIDE.md) ·
-[COMPELLIO-INTEGRATION](docs/COMPELLIO-INTEGRATION.md) · [PROOF-OF-EXCHANGE-PROTOCOL](docs/protocol/TRUSTMESH-PROOF-OF-EXCHANGE-v1.md) · [DEFENSIVE-OPERATIONS](docs/DEFENSIVE-OPERATIONS.md) · [VERIFICATION-STATUS](docs/VERIFICATION-STATUS.md) · [SECURITY-ENGINEERING-AUDIT](docs/SECURITY-ENGINEERING-AUDIT.md) · [UX-QUALITY-REPORT](docs/UX-QUALITY-REPORT.md) · [OPEN-SOURCE-ASSESSMENT](docs/OPEN-SOURCE-TECHNOLOGY-ASSESSMENT.md) · [ADVERSARIAL-REPORT](docs/ADVERSARIAL-VERIFICATION-REPORT.md) · [COMPETITION-REPORT](docs/COMPETITION-REPORT.md) · [SUPPLY-CHAIN-SCAN-REPORT](docs/reports/supply-chain/SCAN-REPORT.md) · [SBOM](docs/reports/supply-chain/trustmesh.cdx.json)
+- [Competition report (Markdown)](docs/COMPETITION-REPORT.md)
+- [Editable report (DOCX)](docs/submission/TRUSTMESH_BlockJump_Challenge3_Report.docx)
+- [Print-ready report (PDF)](docs/submission/TRUSTMESH_BlockJump_Challenge3_Report.pdf)
+- [Submission document index](docs/submission/README.md)
 
-## Latest update
+The source ZIP for this documentation update does not include a competition demo MP4.
 
-See [RELEASE-NOTES-2026-12-12.md](RELEASE-NOTES-2026-12-12.md) for the current UI, the targeted PostgreSQL audit-log fix, verification results, and remaining release gates.
+## Project
 
-## Ground rules the code follows
+- **Team:** ShadowForge
+- **Applicant and sole team member:** Artin Krasniqi
+- **Contact:** [artin.krasniqi@umib.net](mailto:artin.krasniqi@umib.net)
+- **Repository:** [github.com/artin64/TrustMesh](https://github.com/artin64/TrustMesh)
 
-No simulated success · no local record presented as registered · *Verified* only after a real read-back · registry failures never lose evidence ·
-no document content, file names or titles leave the platform · no production credentials in the repository or browser · the local-chain key and test values are non-production only · the UI is English; verification outcomes also show the Albanian labels from the specification.
-No licence file is included; add the licence your organization requires.
+## Official and market references
+
+- [BlockJump Open Innovation Challenges](https://kutia.net/block-jump-kosovo/open-innovation-challenges/)
+- [Compellio Registry API getting-started guide](https://kutia.net/wp-content/uploads/2026/11/BlockJump_Getting_Started_Guide_Registry_API_BCBCTI_v1.1.pdf)
+- [InfoSoft Systems Kosovo — security services](https://infosoftsystems-ks.com/sq/sherbimet-zgjidhjet/)
+- [TESSA Security](https://tessa-sec.com/)
+- [Tessa Group leadership](https://tessa.group/)
+- [Kosovo Banking Association — Cyber Security Committee](https://bankassoc-kos.com/professional-committees/cyber-security-committee/)
