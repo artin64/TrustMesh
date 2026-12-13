@@ -1,0 +1,105 @@
+# DEVELOPMENT profile: `docker compose up --build`  ->  http://localhost:8080
+# (nothing here has been run by the author of this file: see docs/VERIFICATION-STATUS.md)
+name: trustmesh
+
+x-backend-env: &backend-env
+  env_file: .env
+  environment:
+    DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+    STORAGE_DIR: /data/storage
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    build: ./backend
+    command: ["alembic", "upgrade", "head"]
+    <<: *backend-env
+    depends_on: { db: { condition: service_healthy } }
+    restart: "no"
+
+  backend:
+    build: ./backend
+    <<: *backend-env
+    depends_on: { migrate: { condition: service_completed_successfully } }
+    volumes: [evidence:/data/storage]
+    expose: ["8000"]
+
+  worker:
+    build: ./backend
+    command: ["python", "-m", "app.worker"]
+    <<: *backend-env
+    depends_on: { migrate: { condition: service_completed_successfully } }
+    healthcheck: { disable: true }
+
+  frontend:
+    build: ./frontend
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  # Optional Compellio challenge stack, based on the official BCBCTI DCAP.Web example.
+  # Start with: docker compose --profile compellio-local up --build
+  # Published ports bind to loopback because BCBCTI and the Registry do not provide authentication.
+  bcbcti:
+    profiles: ["compellio-local"]
+    image: ghcr.io/compellio/bcbcti:latest
+    depends_on: [registry-api]
+    ports: ["127.0.0.1:8081:8080"]
+    environment:
+      BCBCTI__Storage__FileSystem__PublicBaseUrl: http://localhost:8081/
+      RegistryAPI__ServiceUrl: http://registry-api:8080
+      BCBCTI__Ingestion__MaxConcurrentIngestions: "1"
+    volumes: [bcbcti-data:/data]
+
+  registry-api:
+    profiles: ["compellio-local"]
+    # Official multi-arch release v0.0.9, pinned to its OCI index digest.
+    image: ghcr.io/compellio/dcap-web:v0.0.9@sha256:669f9feea1c933cd965dba083539199bd2d40cd6667c8153e91dce1445d3b2fc
+    depends_on: [ethereum]
+    ports: ["127.0.0.1:6060:8080"]
+    environment:
+      # Publicly known test key from the official example; only safe on the local Anvil chain below.
+      DCAP__PrivateKey: "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80"
+      DCAP__BlockchainUrl: http://ethereum:8545/
+      DCAP__BlockchainId: "31337"
+      DCAP__UriPrefix: http://localhost:6060/
+    volumes: [registry-data:/data]
+
+  ethereum:
+    profiles: ["compellio-local"]
+    image: ghcr.io/foundry-rs/foundry:stable
+    entrypoint: [anvil]
+    command: [--host, 0.0.0.0, --state, /state/anvil.json, --preserve-historical-states]
+    stop_grace_period: 30s
+    user: root
+    ports: ["127.0.0.1:8545:8545"]
+    volumes: [anvil-state:/state]
+
+  explorer:
+    profiles: ["compellio-local"]
+    image: otterscan/otterscan:latest
+    depends_on: [ethereum]
+    ports: ["127.0.0.1:5100:80"]
+    environment:
+      # Otterscan passes this browser-facing host URL to the client; it must match the published RPC port.
+      ERIGON_URL: http://127.0.0.1:8545
+
+volumes:
+  dbdata:
+  evidence:
+  bcbcti-data:
+  registry-data:
+  anvil-state:

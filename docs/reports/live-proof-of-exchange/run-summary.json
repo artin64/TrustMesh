@@ -1,0 +1,47 @@
+{
+  "result": "PASS",
+  "scope": "local Compose PostgreSQL + real Compellio Registry + local Anvil",
+  "created_at_utc": "2026-12-12T17:29:46Z",
+  "organizations": {
+    "sender_id": "a04b8ca0-1634-49dc-bcee-6ee751c7cb05",
+    "receiver_id": "10d3e8a1-cd57-4776-bd60-5eb373081902"
+  },
+  "incident_id": "fe154f5a-ce77-4774-adf5-9ffa7706a813",
+  "capsule_id": "c063df76-085a-4d4c-b71d-781e99fcb689",
+  "capsule_version": 1,
+  "capsule_manifest_sha256": "b2dba2240dcf0ef9fe72f14fd32cdee122c77ae48b37279a8eef5bedf00a6823",
+  "capsule_merkle_root": "458ae61c715d4f69869044605ae1cc1cf6c5a9ef26dad6201a3247e0bf4627d2",
+  "handover_id": "163e0276-b251-40a2-8ffa-81611359e34e",
+  "capsule_verification": "VERIFIED",
+  "final_handover_status": "accepted",
+  "receiver_outcome": "ACCEPTED",
+  "evidence": {
+    "bytes": 175,
+    "sha256": "ac3cea9f44a7ad30f68dcba12b15e4be871d3e5b9e79df33e0aec79548568092"
+  },
+  "anchors": {
+    "capsule": {
+      "tar_id": "urn:tar:eip155.31337:0x68b1d87f95878fe05b998f19b66f4baba5de1aed",
+      "tar_version": 1,
+      "registry_checksum": "0x45463a0a2a8bbb3d4d2423a8247fb5260e388aed424616ca0e81953e384c2d24",
+      "blockchain_checksum": "0x45463a0a2a8bbb3d4d2423a8247fb5260e388aed424616ca0e81953e384c2d24",
+      "live_audit": "match"
+    },
+    "receiver_receipt": {
+      "tar_id": "urn:tar:eip155.31337:0x59b670e9fa9d0a427751af201d676719a970857b",
+      "tar_version": 1,
+      "registry_checksum": "0x670d2cacf1650759628be0f9dc493d99701095b1b473c52777f11293e161a744",
+      "blockchain_checksum": "0x670d2cacf1650759628be0f9dc493d99701095b1b473c52777f11293e161a744",
+      "live_audit": "match"
+    },
+    "sender_commitment": {
+      "tar_id": "urn:tar:eip155.31337:0xc6e7df5e7b4f2a278906862b61205850344d4e7d",
+      "tar_version": 1,
+      "registry_checksum": "0xc6a5a1baa4059ac55c0fbef70f2d0a8ecaaa7b8306b1a4dce3c3f1816fcc20c1",
+      "blockchain_checksum": "0xc6a5a1baa4059ac55c0fbef70f2d0a8ecaaa7b8306b1a4dce3c3f1816fcc20c1",
+      "live_audit": "match"
+    }
+  },
+  "independent_live_auditor": "VERIFIED",
+  "sender_stage": "pending_acknowledgment"
+}

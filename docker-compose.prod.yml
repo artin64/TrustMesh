@@ -1,0 +1,49 @@
+# PRODUCTION profile:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env.production up -d --build
+# Requires Docker Compose >= 2.24.4 (uses the !override merge tag). Requires: TLS certificate files in $TLS_CERT_DIR (fullchain.pem, privkey.pem), a strong .env.production (mode 600).
+# This file has NOT been deployed by its author. Walk through docs/DEPLOYMENT.md and the checklist before real use.
+x-hardened: &hardened
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs: ["/tmp"]
+
+services:
+  db:
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+  migrate:
+    env_file: !override [.env.production]
+  backend:
+    <<: *hardened
+    env_file: !override [.env.production]
+    volumes: [evidence:/data/storage]
+  worker:
+    <<: *hardened
+    env_file: !override [.env.production]
+  frontend:
+    restart: unless-stopped
+    ports: !override ["80:8080", "443:8443"]
+    volumes:
+      - ./infrastructure/nginx/production.conf:/etc/nginx/conf.d/trustmesh.conf:ro
+      - ${TLS_CERT_DIR:?set TLS_CERT_DIR}:/etc/nginx/certs:ro
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE, CHOWN, SETUID, SETGID]
+    security_opt: ["no-new-privileges:true"]
+
+  backup:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      PGHOST: db
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB}
+      BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-30}
+    command: ["sh", "-c", "while true; do /backup/backup.sh; sleep ${BACKUP_INTERVAL_SECONDS:-86400}; done"]
+    volumes:
+      - ./infrastructure/backup:/backup:ro
+      - evidence:/data/storage:ro
+      - ${BACKUP_DIR:-./backups}:/backups
+    depends_on: { db: { condition: service_healthy } }

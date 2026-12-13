@@ -1,0 +1,17 @@
+{
+  "objects": [
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--36f89fbb-4f61-49af-854e-b307a12e5c81",
+      "created": "2026-11-27T12:00:00Z",
+      "modified": "2026-11-27T12:00:00Z",
+      "name": "Synthetic example domain indicator",
+      "description": "Training data only; example.com is a reserved example domain, not a real threat report.",
+      "indicator_types": ["malicious-activity"],
+      "pattern_type": "stix",
+      "pattern": "[domain-name:value = 'example.com']",
+      "valid_from": "2026-11-27T12:00:00Z"
+    }
+  ]
+}

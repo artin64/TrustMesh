@@ -1,0 +1,304 @@
+{
+  "schema": "trustmesh.handover-verification-bundle.v1",
+  "generated_at": "2026-12-12T17:29:41.532009+00:00",
+  "handover": {
+    "id": "163e0276-b251-40a2-8ffa-81611359e34e",
+    "status": "accepted",
+    "incident_id": "fe154f5a-ce77-4774-adf5-9ffa7706a813",
+    "capsule_id": "c063df76-085a-4d4c-b71d-781e99fcb689",
+    "capsule_version_id": "3f437a51-2174-4cf5-8fd7-0293cda29916",
+    "sender_organization_id": "a04b8ca0-1634-49dc-bcee-6ee751c7cb05",
+    "receiver_organization_id": "10d3e8a1-cd57-4776-bd60-5eb373081902",
+    "commitment": {
+      "nonce": "07qtyF17toOfn1fo5_ZTosBUxx-nWKl-",
+      "schema": "trustmesh.handover-commitment.v1",
+      "purpose": "trustmesh:handover:v1",
+      "issuedAt": "2026-12-12T17:29:24.928936Z",
+      "capsuleId": "c063df76-085a-4d4c-b71d-781e99fcb689",
+      "handoverId": "163e0276-b251-40a2-8ffa-81611359e34e",
+      "merkleRoot": "458ae61c715d4f69869044605ae1cc1cf6c5a9ef26dad6201a3247e0bf4627d2",
+      "senderKeyId": "urn:trustmesh:key:ed25519:ec5f47c8054ad5eba105a0759a351510227f9f2b06f52523dee1c1e5710a5655",
+      "capsuleVersion": 1,
+      "manifestSha256": "b2dba2240dcf0ef9fe72f14fd32cdee122c77ae48b37279a8eef5bedf00a6823",
+      "merkleAlgorithm": "trustmesh-merkle-sha256-v1",
+      "evidenceItemCount": 1,
+      "senderOrganizationId": "a04b8ca0-1634-49dc-bcee-6ee751c7cb05",
+      "receiverOrganizationId": "10d3e8a1-cd57-4776-bd60-5eb373081902"
+    },
+    "signature": {
+      "algorithm": "Ed25519",
+      "key_id": "urn:trustmesh:key:ed25519:ec5f47c8054ad5eba105a0759a351510227f9f2b06f52523dee1c1e5710a5655",
+      "public_key": "7veYLSIku5n1DeZnHzkpwDlnssrkM0P3n9GTyyqFKPA",
+      "value": "VCgG2q_kXwMmu-THFqYkSeCCWuqxB5-ZK4lNBG4nJdJd5mxoAWT3RGnRGeli_wnC6xqORsUU6wkrc7X3dBmRDw"
+    },
+    "capsule_anchor": {
+      "state": "data_returned",
+      "tar_id": "urn:tar:eip155.31337:0x68b1d87f95878fe05b998f19b66f4baba5de1aed",
+      "tar_version": 1,
+      "registry_checksum": "0x45463a0a2a8bbb3d4d2423a8247fb5260e388aed424616ca0e81953e384c2d24",
+      "blockchain_checksum": "0x45463a0a2a8bbb3d4d2423a8247fb5260e388aed424616ca0e81953e384c2d24",
+      "payload_check": "match",
+      "blockchain_check": "match"
+    },
+    "commitment_anchor": {
+      "state": "data_returned",
+      "tar_id": "urn:tar:eip155.31337:0xc6e7df5e7b4f2a278906862b61205850344d4e7d",
+      "tar_version": 1,
+      "registry_checksum": "0xc6a5a1baa4059ac55c0fbef70f2d0a8ecaaa7b8306b1a4dce3c3f1816fcc20c1",
+      "blockchain_checksum": "0xc6a5a1baa4059ac55c0fbef70f2d0a8ecaaa7b8306b1a4dce3c3f1816fcc20c1",
+      "payload_check": "match",
+      "blockchain_check": "match"
+    },
+    "receiver_verification": {
+      "items": [
+        {
+          "error_code": null,
+          "evidence_id": "9fbd7872-672f-4522-a598-20780d3bc43e",
+          "merkle_proof": "match",
+          "file_integrity": "match",
+          "expected_sha256": "ac3cea9f44a7ad30f68dcba12b15e4be871d3e5b9e79df33e0aec79548568092",
+          "received_sha256": "ac3cea9f44a7ad30f68dcba12b15e4be871d3e5b9e79df33e0aec79548568092",
+          "evidence_version_id": "927cb575-6e31-48b3-8da4-85deb3d3fa53",
+          "expected_size_bytes": 175,
+          "received_size_bytes": 175
+        }
+      ],
+      "checks": {
+        "manifest": "match",
+        "merkle_tree": "match",
+        "capsule_registry": "match",
+        "sender_signature": "match",
+        "commitment_registry": "match"
+      },
+      "schema": "trustmesh.receiver-verification-summary.v1",
+      "decision": "ACCEPTED",
+      "rejection_reason": null
+    },
+    "receiver_receipt": {
+      "payload": {
+        "nonce": "I9PHgL9qOSQbxO7t-0B3lzzZdfuXj09r",
+        "schema": "trustmesh.handover-receipt.v1",
+        "outcome": "ACCEPTED",
+        "purpose": "trustmesh:handover-receipt:v1",
+        "issuedAt": "2026-12-12T17:29:32.948465Z",
+        "capsuleId": "c063df76-085a-4d4c-b71d-781e99fcb689",
+        "expiresAt": "2026-12-12T17:44:32.948465Z",
+        "receiptId": "5baf2b77-2d75-48ef-abad-f14e466c133e",
+        "handoverId": "163e0276-b251-40a2-8ffa-81611359e34e",
+        "merkleRoot": "458ae61c715d4f69869044605ae1cc1cf6c5a9ef26dad6201a3247e0bf4627d2",
+        "receiverKeyId": "urn:trustmesh:key:ed25519:79e4a59c81f7d5b20f0f1965d478e201ad5babbbdf386f1a3459ffc657df8837",
+        "capsuleVersion": 1,
+        "manifestSha256": "b2dba2240dcf0ef9fe72f14fd32cdee122c77ae48b37279a8eef5bedf00a6823",
+        "senderRegistryTarId": "urn:tar:eip155.31337:0xc6e7df5e7b4f2a278906862b61205850344d4e7d",
+        "capsuleRegistryTarId": "urn:tar:eip155.31337:0x68b1d87f95878fe05b998f19b66f4baba5de1aed",
+        "senderOrganizationId": "a04b8ca0-1634-49dc-bcee-6ee751c7cb05",
+        "senderSignatureSha256": "d5001fd57eb5601823ad81f60f8538c7f0f1f5a12eaab31ecd954f0de27c8c1d",
+        "receiverOrganizationId": "10d3e8a1-cd57-4776-bd60-5eb373081902",
+        "senderCommitmentSha256": "9895792edd5dcbd3688b294e7646ee4d58cf917897f183c4cf7cbb23043e48cd",
+        "senderRegistryChecksum": "0xc6a5a1baa4059ac55c0fbef70f2d0a8ecaaa7b8306b1a4dce3c3f1816fcc20c1",
+        "capsuleRegistryChecksum": "0x45463a0a2a8bbb3d4d2423a8247fb5260e388aed424616ca0e81953e384c2d24",
+        "senderBlockchainChecksum": "0xc6a5a1baa4059ac55c0fbef70f2d0a8ecaaa7b8306b1a4dce3c3f1816fcc20c1",
+        "senderRegistryTarVersion": 1,
+        "capsuleBlockchainChecksum": "0x45463a0a2a8bbb3d4d2423a8247fb5260e388aed424616ca0e81953e384c2d24",
+        "capsuleRegistryTarVersion": 1,
+        "verificationSummarySha256": "236d877ad38fd2c5a28d65684ad0805f7072def2fbf27f7d59c51e91a7c7b93a"
+      },
+      "signature": {
+        "algorithm": "Ed25519",
+        "key_id": "urn:trustmesh:key:ed25519:79e4a59c81f7d5b20f0f1965d478e201ad5babbbdf386f1a3459ffc657df8837",
+        "public_key": "YQm-ci68O69KUXlZb7IEgDfK-MxmxPdxIxowrqkNq7k",
+        "value": "A7sgEUYUsv540z1K78k8VzRodZIsxM8-2GL5wN9vkj2s8xKUt9Jpr-JqqrWB5ac5ykwsT5yQqmny6kWhLBLbDw"
+      }
+    },
+    "receipt_anchor": {
+      "state": "data_returned",
+      "tar_id": "urn:tar:eip155.31337:0x59b670e9fa9d0a427751af201d676719a970857b",
+      "tar_version": 1,
+      "registry_checksum": "0x670d2cacf1650759628be0f9dc493d99701095b1b473c52777f11293e161a744",
+      "blockchain_checksum": "0x670d2cacf1650759628be0f9dc493d99701095b1b473c52777f11293e161a744",
+      "payload_check": "match",
+      "blockchain_check": "match"
+    },
+    "created_at": "2026-12-12T17:29:24.928936+00:00",
+    "signed_at": "2026-12-12T17:29:25.051455+00:00"
+  },
+  "capsule": {
+    "id": "c063df76-085a-4d4c-b71d-781e99fcb689",
+    "version": 1,
+    "manifest": {
+      "items": [
+        {
+          "leaf": {
+            "schema": "trustmesh.evidence-capsule-leaf.v1",
+            "sha256": "ac3cea9f44a7ad30f68dcba12b15e4be871d3e5b9e79df33e0aec79548568092",
+            "capsuleId": "c063df76-085a-4d4c-b71d-781e99fcb689",
+            "sizeBytes": 175,
+            "evidenceId": "9fbd7872-672f-4522-a598-20780d3bc43e",
+            "evidenceVersion": 1,
+            "evidenceVersionId": "927cb575-6e31-48b3-8da4-85deb3d3fa53",
+            "incidentReference": "INC-2026-D718F8"
+          },
+          "leafHash": "458ae61c715d4f69869044605ae1cc1cf6c5a9ef26dad6201a3247e0bf4627d2"
+        }
+      ],
+      "schema": "trustmesh.evidence-capsule-manifest.v1",
+      "version": 1,
+      "sealedAt": "2026-12-12T17:29:04.090834Z",
+      "capsuleId": "c063df76-085a-4d4c-b71d-781e99fcb689",
+      "merkleRoot": "458ae61c715d4f69869044605ae1cc1cf6c5a9ef26dad6201a3247e0bf4627d2",
+      "evidenceCount": 1,
+      "merkleAlgorithm": "trustmesh-merkle-sha256-v1",
+      "incidentReference": "INC-2026-D718F8"
+    },
+    "manifest_sha256": "b2dba2240dcf0ef9fe72f14fd32cdee122c77ae48b37279a8eef5bedf00a6823",
+    "merkle_algorithm": "trustmesh-merkle-sha256-v1",
+    "merkle_root": "458ae61c715d4f69869044605ae1cc1cf6c5a9ef26dad6201a3247e0bf4627d2",
+    "evidence_count": 1,
+    "items": [
+      {
+        "leaf": {
+          "schema": "trustmesh.evidence-capsule-leaf.v1",
+          "sha256": "ac3cea9f44a7ad30f68dcba12b15e4be871d3e5b9e79df33e0aec79548568092",
+          "capsuleId": "c063df76-085a-4d4c-b71d-781e99fcb689",
+          "sizeBytes": 175,
+          "evidenceId": "9fbd7872-672f-4522-a598-20780d3bc43e",
+          "evidenceVersion": 1,
+          "evidenceVersionId": "927cb575-6e31-48b3-8da4-85deb3d3fa53",
+          "incidentReference": "INC-2026-D718F8"
+        },
+        "proof": {
+          "algorithm": "trustmesh-merkle-sha256-v1",
+          "evidenceVersionId": "927cb575-6e31-48b3-8da4-85deb3d3fa53",
+          "leafHash": "458ae61c715d4f69869044605ae1cc1cf6c5a9ef26dad6201a3247e0bf4627d2",
+          "leafIndex": 0,
+          "leafCount": 1,
+          "siblings": []
+        },
+        "filename": "synthetic-evidence.pdf"
+      }
+    ]
+  },
+  "registry_readbacks": {
+    "capsule": {
+      "state": "verified",
+      "tar_id": "urn:tar:eip155.31337:0x68b1d87f95878fe05b998f19b66f4baba5de1aed",
+      "tar_version": 1,
+      "registry_checksum": "0x45463a0a2a8bbb3d4d2423a8247fb5260e388aed424616ca0e81953e384c2d24",
+      "blockchain_checksum": "0x45463a0a2a8bbb3d4d2423a8247fb5260e388aed424616ca0e81953e384c2d24",
+      "payload_check": "match",
+      "blockchain_check": "match",
+      "record_id": "de47efea-e50e-4df8-869c-0d8544ff7adf",
+      "registry_payload": {
+        "capsule": {
+          "capsuleId": "c063df76-085a-4d4c-b71d-781e99fcb689",
+          "evidenceCount": 1,
+          "manifestSha256": "b2dba2240dcf0ef9fe72f14fd32cdee122c77ae48b37279a8eef5bedf00a6823",
+          "merkle": {
+            "algorithm": "trustmesh-merkle-sha256-v1",
+            "root": "458ae61c715d4f69869044605ae1cc1cf6c5a9ef26dad6201a3247e0bf4627d2"
+          },
+          "version": 1
+        },
+        "recordId": "de47efea-e50e-4df8-869c-0d8544ff7adf",
+        "recordedAt": "2026-12-12T17:29:04.090834Z",
+        "reference": {
+          "incidentReference": "INC-2026-D718F8",
+          "organizationId": "a04b8ca0-1634-49dc-bcee-6ee751c7cb05"
+        },
+        "schemaVersion": "1.0",
+        "type": "trustmesh.evidence-capsule"
+      },
+      "readback_verified_at": "2026-12-12T17:29:41.469480+00:00"
+    },
+    "sender_commitment": {
+      "state": "verified",
+      "tar_id": "urn:tar:eip155.31337:0xc6e7df5e7b4f2a278906862b61205850344d4e7d",
+      "tar_version": 1,
+      "registry_checksum": "0xc6a5a1baa4059ac55c0fbef70f2d0a8ecaaa7b8306b1a4dce3c3f1816fcc20c1",
+      "blockchain_checksum": "0xc6a5a1baa4059ac55c0fbef70f2d0a8ecaaa7b8306b1a4dce3c3f1816fcc20c1",
+      "payload_check": "match",
+      "blockchain_check": "match",
+      "record_id": "163e0276-b251-40a2-8ffa-81611359e34e",
+      "registry_payload": {
+        "commitment": {
+          "capsuleId": "c063df76-085a-4d4c-b71d-781e99fcb689",
+          "capsuleVersion": 1,
+          "evidenceItemCount": 1,
+          "handoverId": "163e0276-b251-40a2-8ffa-81611359e34e",
+          "issuedAt": "2026-12-12T17:29:24.928936Z",
+          "manifestSha256": "b2dba2240dcf0ef9fe72f14fd32cdee122c77ae48b37279a8eef5bedf00a6823",
+          "merkleAlgorithm": "trustmesh-merkle-sha256-v1",
+          "merkleRoot": "458ae61c715d4f69869044605ae1cc1cf6c5a9ef26dad6201a3247e0bf4627d2",
+          "nonce": "07qtyF17toOfn1fo5_ZTosBUxx-nWKl-",
+          "purpose": "trustmesh:handover:v1",
+          "receiverOrganizationId": "10d3e8a1-cd57-4776-bd60-5eb373081902",
+          "schema": "trustmesh.handover-commitment.v1",
+          "senderKeyId": "urn:trustmesh:key:ed25519:ec5f47c8054ad5eba105a0759a351510227f9f2b06f52523dee1c1e5710a5655",
+          "senderOrganizationId": "a04b8ca0-1634-49dc-bcee-6ee751c7cb05"
+        },
+        "recordId": "163e0276-b251-40a2-8ffa-81611359e34e",
+        "schemaVersion": "1.0",
+        "signature": {
+          "algorithm": "Ed25519",
+          "keyId": "urn:trustmesh:key:ed25519:ec5f47c8054ad5eba105a0759a351510227f9f2b06f52523dee1c1e5710a5655",
+          "publicKey": "7veYLSIku5n1DeZnHzkpwDlnssrkM0P3n9GTyyqFKPA",
+          "value": "VCgG2q_kXwMmu-THFqYkSeCCWuqxB5-ZK4lNBG4nJdJd5mxoAWT3RGnRGeli_wnC6xqORsUU6wkrc7X3dBmRDw"
+        },
+        "type": "trustmesh.handover-commitment"
+      },
+      "readback_verified_at": "2026-12-12T17:29:41.493122+00:00"
+    },
+    "receiver_receipt": {
+      "state": "verified",
+      "tar_id": "urn:tar:eip155.31337:0x59b670e9fa9d0a427751af201d676719a970857b",
+      "tar_version": 1,
+      "registry_checksum": "0x670d2cacf1650759628be0f9dc493d99701095b1b473c52777f11293e161a744",
+      "blockchain_checksum": "0x670d2cacf1650759628be0f9dc493d99701095b1b473c52777f11293e161a744",
+      "payload_check": "match",
+      "blockchain_check": "match",
+      "record_id": "5baf2b77-2d75-48ef-abad-f14e466c133e",
+      "registry_payload": {
+        "handoverId": "163e0276-b251-40a2-8ffa-81611359e34e",
+        "receipt": {
+          "capsuleBlockchainChecksum": "0x45463a0a2a8bbb3d4d2423a8247fb5260e388aed424616ca0e81953e384c2d24",
+          "capsuleId": "c063df76-085a-4d4c-b71d-781e99fcb689",
+          "capsuleRegistryChecksum": "0x45463a0a2a8bbb3d4d2423a8247fb5260e388aed424616ca0e81953e384c2d24",
+          "capsuleRegistryTarId": "urn:tar:eip155.31337:0x68b1d87f95878fe05b998f19b66f4baba5de1aed",
+          "capsuleRegistryTarVersion": 1,
+          "capsuleVersion": 1,
+          "expiresAt": "2026-12-12T17:44:32.948465Z",
+          "handoverId": "163e0276-b251-40a2-8ffa-81611359e34e",
+          "issuedAt": "2026-12-12T17:29:32.948465Z",
+          "manifestSha256": "b2dba2240dcf0ef9fe72f14fd32cdee122c77ae48b37279a8eef5bedf00a6823",
+          "merkleRoot": "458ae61c715d4f69869044605ae1cc1cf6c5a9ef26dad6201a3247e0bf4627d2",
+          "nonce": "I9PHgL9qOSQbxO7t-0B3lzzZdfuXj09r",
+          "outcome": "ACCEPTED",
+          "purpose": "trustmesh:handover-receipt:v1",
+          "receiptId": "5baf2b77-2d75-48ef-abad-f14e466c133e",
+          "receiverKeyId": "urn:trustmesh:key:ed25519:79e4a59c81f7d5b20f0f1965d478e201ad5babbbdf386f1a3459ffc657df8837",
+          "receiverOrganizationId": "10d3e8a1-cd57-4776-bd60-5eb373081902",
+          "schema": "trustmesh.handover-receipt.v1",
+          "senderBlockchainChecksum": "0xc6a5a1baa4059ac55c0fbef70f2d0a8ecaaa7b8306b1a4dce3c3f1816fcc20c1",
+          "senderCommitmentSha256": "9895792edd5dcbd3688b294e7646ee4d58cf917897f183c4cf7cbb23043e48cd",
+          "senderOrganizationId": "a04b8ca0-1634-49dc-bcee-6ee751c7cb05",
+          "senderRegistryChecksum": "0xc6a5a1baa4059ac55c0fbef70f2d0a8ecaaa7b8306b1a4dce3c3f1816fcc20c1",
+          "senderRegistryTarId": "urn:tar:eip155.31337:0xc6e7df5e7b4f2a278906862b61205850344d4e7d",
+          "senderRegistryTarVersion": 1,
+          "senderSignatureSha256": "d5001fd57eb5601823ad81f60f8538c7f0f1f5a12eaab31ecd954f0de27c8c1d",
+          "verificationSummarySha256": "236d877ad38fd2c5a28d65684ad0805f7072def2fbf27f7d59c51e91a7c7b93a"
+        },
+        "recordId": "5baf2b77-2d75-48ef-abad-f14e466c133e",
+        "schemaVersion": "1.0",
+        "signature": {
+          "algorithm": "Ed25519",
+          "keyId": "urn:trustmesh:key:ed25519:79e4a59c81f7d5b20f0f1965d478e201ad5babbbdf386f1a3459ffc657df8837",
+          "publicKey": "YQm-ci68O69KUXlZb7IEgDfK-MxmxPdxIxowrqkNq7k",
+          "value": "A7sgEUYUsv540z1K78k8VzRodZIsxM8-2GL5wN9vkj2s8xKUt9Jpr-JqqrWB5ac5ykwsT5yQqmny6kWhLBLbDw"
+        },
+        "type": "trustmesh.handover-receipt"
+      },
+      "readback_verified_at": "2026-12-12T17:29:41.517041+00:00"
+    }
+  },
+  "verification_scope": "This export contains signed claims, file hashes, proofs, and observed Registry read-backs. The independent verifier checks local files and signatures; use --live to re-read Registry and chain."
+}

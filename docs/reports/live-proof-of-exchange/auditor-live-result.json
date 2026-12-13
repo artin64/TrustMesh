@@ -1,0 +1,115 @@
+{
+  "status": "VERIFIED",
+  "handover_id": "163e0276-b251-40a2-8ffa-81611359e34e",
+  "checks": {
+    "capsule_profile": {
+      "status": "match"
+    },
+    "manifest_sha256": {
+      "status": "match",
+      "computed": "b2dba2240dcf0ef9fe72f14fd32cdee122c77ae48b37279a8eef5bedf00a6823",
+      "recorded": "b2dba2240dcf0ef9fe72f14fd32cdee122c77ae48b37279a8eef5bedf00a6823"
+    },
+    "merkle_tree": {
+      "status": "match",
+      "computed_root": "458ae61c715d4f69869044605ae1cc1cf6c5a9ef26dad6201a3247e0bf4627d2",
+      "recorded_root": "458ae61c715d4f69869044605ae1cc1cf6c5a9ef26dad6201a3247e0bf4627d2"
+    },
+    "commitment_profile": {
+      "status": "match"
+    },
+    "sender_signature": {
+      "status": "match"
+    },
+    "commitment_binding": {
+      "status": "match"
+    },
+    "registry_anchor_bindings": {
+      "status": "match",
+      "capsule": "match",
+      "sender_commitment": "match"
+    },
+    "merkle_proofs": {
+      "status": "match",
+      "items": [
+        {
+          "evidence_version_id": "927cb575-6e31-48b3-8da4-85deb3d3fa53",
+          "status": "match"
+        }
+      ]
+    },
+    "received_files": {
+      "status": "match",
+      "items": [
+        {
+          "evidence_version_id": "927cb575-6e31-48b3-8da4-85deb3d3fa53",
+          "file": "927cb575-6e31-48b3-8da4-85deb3d3fa53--synthetic-evidence.pdf",
+          "status": "match",
+          "sha256": "ac3cea9f44a7ad30f68dcba12b15e4be871d3e5b9e79df33e0aec79548568092",
+          "size_bytes": 175
+        }
+      ],
+      "unexpected_files": []
+    },
+    "receiver_verification_summary": {
+      "status": "match"
+    },
+    "receipt_profile": {
+      "status": "match"
+    },
+    "receipt_anchor_references": {
+      "status": "match",
+      "anchors": {
+        "capsule": "match",
+        "sender_commitment": "match"
+      }
+    },
+    "receiver_receipt": {
+      "status": "match",
+      "signature": "match",
+      "bindings": "match",
+      "schema": "match",
+      "outcome": "ACCEPTED",
+      "registry_claim": "match"
+    },
+    "registry_bundle_consistency": {
+      "status": "match",
+      "anchors": {
+        "capsule": "match",
+        "sender_commitment": "match",
+        "receiver_receipt": "match"
+      },
+      "note": "Offline values are claims in the export; --live independently re-reads them."
+    },
+    "live_registry_and_chain": {
+      "capsule": {
+        "status": "match",
+        "tar_id": "urn:tar:eip155.31337:0x68b1d87f95878fe05b998f19b66f4baba5de1aed",
+        "tar_version": 1,
+        "registry_checksum": "0x45463a0a2a8bbb3d4d2423a8247fb5260e388aed424616ca0e81953e384c2d24",
+        "blockchain_checksum": "0x45463a0a2a8bbb3d4d2423a8247fb5260e388aed424616ca0e81953e384c2d24",
+        "payload_sha256": "0x45463a0a2a8bbb3d4d2423a8247fb5260e388aed424616ca0e81953e384c2d24",
+        "payload_match": true
+      },
+      "sender_commitment": {
+        "status": "match",
+        "tar_id": "urn:tar:eip155.31337:0xc6e7df5e7b4f2a278906862b61205850344d4e7d",
+        "tar_version": 1,
+        "registry_checksum": "0xc6a5a1baa4059ac55c0fbef70f2d0a8ecaaa7b8306b1a4dce3c3f1816fcc20c1",
+        "blockchain_checksum": "0xc6a5a1baa4059ac55c0fbef70f2d0a8ecaaa7b8306b1a4dce3c3f1816fcc20c1",
+        "payload_sha256": "0xc6a5a1baa4059ac55c0fbef70f2d0a8ecaaa7b8306b1a4dce3c3f1816fcc20c1",
+        "payload_match": true
+      },
+      "receiver_receipt": {
+        "status": "match",
+        "tar_id": "urn:tar:eip155.31337:0x59b670e9fa9d0a427751af201d676719a970857b",
+        "tar_version": 1,
+        "registry_checksum": "0x670d2cacf1650759628be0f9dc493d99701095b1b473c52777f11293e161a744",
+        "blockchain_checksum": "0x670d2cacf1650759628be0f9dc493d99701095b1b473c52777f11293e161a744",
+        "payload_sha256": "0x670d2cacf1650759628be0f9dc493d99701095b1b473c52777f11293e161a744",
+        "payload_match": true
+      }
+    }
+  },
+  "live_registry_note": "VERIFIED requires --live and a successful read of each included TAR and chain checksum."
+}

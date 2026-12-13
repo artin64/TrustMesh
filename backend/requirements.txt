@@ -1,0 +1,16 @@
+# Runtime dependency ranges are resolved from the reviewed backend lock file
+# before release. Keep the JCS implementation exact for checksum consistency.
+fastapi>=0.115,<1.0
+# Keep the portable ASGI server core. The optional standard extra pulls uvloop
+# on Linux, which is intentionally excluded by a Windows-generated lockfile.
+uvicorn>=0.30,<1.0
+sqlalchemy>=2.0.30,<2.1
+alembic>=1.13,<2.0
+psycopg[binary]>=3.2,<4.0
+pydantic>=2.7,<3.0
+pydantic-settings>=2.3,<3.0
+argon2-cffi>=23.1,<26.0
+python-multipart>=0.0.9
+requests>=2.32,<3.0
+rfc8785==0.1.4
+cryptography>=44,<52

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <title>TrustMesh</title>
+  <rect x="1" y="1" width="30" height="30" rx="9" fill="#0C171D" stroke="#29493D"/>
+  <path d="M16 3.5 26.3 9.4v13.2L16 28.5 5.7 22.6V9.4L16 3.5Z" fill="#14342F" stroke="#69DBA3" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M9 22V11h2l5 5.5 5-5.5h2v11M10 9h12" stroke="#C8F58F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="16" cy="16.5" r="1.3" fill="#F2FFD6"/>
+</svg>

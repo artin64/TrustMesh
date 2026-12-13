@@ -1,0 +1,56 @@
+{
+  "scope": "local live handover bundle; negative tests use the independent production CLI and real evidence bytes",
+  "tests": [
+    {
+      "test_id": "POE-LIVE-NEG-001",
+      "attack_scenario": "Evidence bytes modified after receipt",
+      "input": "append bytes to the received synthetic PDF copy",
+      "expected_result": "FAILED",
+      "actual_result": "FAILED",
+      "pass_fail": "PASS",
+      "exit_code": 1,
+      "technical_evidence": {
+        "received_files_status": "mismatch",
+        "item_statuses": [
+          "mismatch"
+        ],
+        "unexpected_files": []
+      }
+    },
+    {
+      "test_id": "POE-LIVE-NEG-002",
+      "attack_scenario": "Expected evidence file missing",
+      "input": "empty evidence directory",
+      "expected_result": "INCOMPLETE",
+      "actual_result": "INCOMPLETE",
+      "pass_fail": "PASS",
+      "exit_code": 1,
+      "technical_evidence": {
+        "received_files_status": "incomplete",
+        "item_statuses": [
+          "missing"
+        ],
+        "unexpected_files": []
+      }
+    },
+    {
+      "test_id": "POE-LIVE-NEG-003",
+      "attack_scenario": "Unexpected extra evidence file",
+      "input": "add unlisted/unexpected.txt beside expected evidence",
+      "expected_result": "FAILED",
+      "actual_result": "FAILED",
+      "pass_fail": "PASS",
+      "exit_code": 1,
+      "technical_evidence": {
+        "received_files_status": "mismatch",
+        "item_statuses": [
+          "match"
+        ],
+        "unexpected_files": [
+          "unlisted/unexpected.txt"
+        ]
+      }
+    }
+  ],
+  "result": "PASS"
+}
